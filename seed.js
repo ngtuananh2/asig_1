@@ -9,11 +9,7 @@ const slugify = require('./src/utils/slugify');
 const seed = async () => {
   await connectDB();
 
-  await Promise.all([
-    User.deleteMany({}),
-    Category.deleteMany({}),
-    Product.deleteMany({}),
-  ]);
+  await Promise.all([User.deleteMany({}), Category.deleteMany({}), Product.deleteMany({})]);
 
   const admin = await User.create({
     name: process.env.ADMIN_NAME || 'ShopOnline Admin',

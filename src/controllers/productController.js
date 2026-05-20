@@ -12,11 +12,7 @@ const getCategoryByFilter = async (value) => {
   }
 
   return Category.findOne({
-    $or: [
-      { _id: value },
-      { slug: value },
-      { name: new RegExp(`^${escapeRegex(value)}$`, 'i') },
-    ],
+    $or: [{ _id: value }, { slug: value }, { name: new RegExp(`^${escapeRegex(value)}$`, 'i') }],
   });
 };
 
@@ -173,10 +169,7 @@ const deleteProduct = asyncHandler(async (req, res, next) => {
     return next(new AppError('Product not found', 404));
   }
 
-  await Promise.all([
-    Review.deleteMany({ product: product._id }),
-    product.deleteOne(),
-  ]);
+  await Promise.all([Review.deleteMany({ product: product._id }), product.deleteOne()]);
 
   res.status(200).json({
     status: 'success',

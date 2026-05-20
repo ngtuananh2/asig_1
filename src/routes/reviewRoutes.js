@@ -41,6 +41,12 @@ const router = express.Router({ mergeParams: true });
  *         description: Review created successfully
  */
 router.get('/', validate(reviewParamsSchema, 'params'), getProductReviews);
-router.post('/', protect, validate(reviewParamsSchema, 'params'), validate(reviewCreateSchema), createReview);
+router.post(
+  '/',
+  protect,
+  validate(reviewParamsSchema, 'params'),
+  validate(reviewCreateSchema),
+  createReview
+);
 
 module.exports = router;

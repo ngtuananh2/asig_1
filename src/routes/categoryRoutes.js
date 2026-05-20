@@ -37,7 +37,10 @@ const router = express.Router();
  *       201:
  *         description: Category created successfully
  */
-router.route('/').get(getCategories).post(protect, adminOnly, validate(categorySchema), createCategory);
+router
+  .route('/')
+  .get(getCategories)
+  .post(protect, adminOnly, validate(categorySchema), createCategory);
 
 /**
  * @swagger
@@ -75,7 +78,13 @@ router.route('/').get(getCategories).post(protect, adminOnly, validate(categoryS
  */
 router
   .route('/:id')
-  .put(protect, adminOnly, validate(categoryParamsSchema, 'params'), validate(categoryUpdateSchema), updateCategory)
+  .put(
+    protect,
+    adminOnly,
+    validate(categoryParamsSchema, 'params'),
+    validate(categoryUpdateSchema),
+    updateCategory
+  )
   .delete(protect, adminOnly, validate(categoryParamsSchema, 'params'), deleteCategory);
 
 module.exports = router;

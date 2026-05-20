@@ -64,7 +64,10 @@ const router = express.Router();
  *       201:
  *         description: Product created successfully
  */
-router.route('/').get(validate(productFilterSchema, 'query'), getProducts).post(protect, adminOnly, validate(productSchema), createProduct);
+router
+  .route('/')
+  .get(validate(productFilterSchema, 'query'), getProducts)
+  .post(protect, adminOnly, validate(productSchema), createProduct);
 
 /**
  * @swagger
@@ -116,7 +119,13 @@ router.route('/').get(validate(productFilterSchema, 'query'), getProducts).post(
 router
   .route('/:id')
   .get(validate(productParamsSchema, 'params'), getProductById)
-  .put(protect, adminOnly, validate(productParamsSchema, 'params'), validate(productUpdateSchema), updateProduct)
+  .put(
+    protect,
+    adminOnly,
+    validate(productParamsSchema, 'params'),
+    validate(productUpdateSchema),
+    updateProduct
+  )
   .delete(protect, adminOnly, validate(productParamsSchema, 'params'), deleteProduct);
 
 module.exports = router;

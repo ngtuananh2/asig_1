@@ -254,11 +254,7 @@ const findCategoryByFilter = async (value) => {
   }
 
   return Category.findOne({
-    $or: [
-      { _id: value },
-      { slug: value },
-      { name: new RegExp(`^${escapeRegex(value)}$`, 'i') },
-    ],
+    $or: [{ _id: value }, { slug: value }, { name: new RegExp(`^${escapeRegex(value)}$`, 'i') }],
   });
 };
 
@@ -274,7 +270,9 @@ const getOrCreateCart = async (userId) => {
 const recalculateProductRating = async (productId) => {
   const reviews = await Review.find({ product: productId });
   const numReviews = reviews.length;
-  const rating = numReviews ? reviews.reduce((sum, review) => sum + review.rating, 0) / numReviews : 0;
+  const rating = numReviews
+    ? reviews.reduce((sum, review) => sum + review.rating, 0) / numReviews
+    : 0;
   await Product.findByIdAndUpdate(productId, { rating, numReviews });
 };
 
@@ -358,7 +356,9 @@ const resolvers = {
       if (!product) {
         throw new Error('Product not found');
       }
-      return Review.find({ product: productId }).sort({ createdAt: -1 }).populate('user', 'name email role');
+      return Review.find({ product: productId })
+        .sort({ createdAt: -1 })
+        .populate('user', 'name email role');
     },
   },
   Mutation: {
@@ -395,7 +395,10 @@ const resolvers = {
       }
       if (typeof data.email !== 'undefined') {
         const normalizedEmail = data.email.toLowerCase();
-        const emailExists = await User.findOne({ email: normalizedEmail, _id: { $ne: dbUser._id } });
+        const emailExists = await User.findOne({
+          email: normalizedEmail,
+          _id: { $ne: dbUser._id },
+        });
         if (emailExists) {
           throw new Error('Email already exists');
         }
@@ -414,7 +417,11 @@ const resolvers = {
       if (duplicate) {
         throw new Error('Category already exists');
       }
-      return Category.create({ name: data.name, description: data.description || '', slug: slugify(data.name) });
+      return Category.create({
+        name: data.name,
+        description: data.description || '',
+        slug: slugify(data.name),
+      });
     },
     updateCategory: async (_, { id, input }, context) => {
       requireAdmin(context);
@@ -646,13 +653,13 @@ const resolvers = {
     },
   },
   User: {
-    id: (parent) => parent._id,
+    id: (parent) => parent.id || parent._id,
   },
   Category: {
-    id: (parent) => parent._id,
+    id: (parent) => parent.id || parent._id,
   },
   Product: {
-    id: (parent) => parent._id,
+    id: (parent) => parent.id || parent._id,
     category: async (parent) => {
       if (parent.category && parent.category.name) {
         return parent.category;
@@ -661,7 +668,7 @@ const resolvers = {
     },
   },
   Cart: {
-    id: (parent) => parent._id,
+    id: (parent) => parent.id || parent._id,
     user: async (parent) => {
       if (parent.user && parent.user.name) {
         return parent.user;
@@ -678,7 +685,7 @@ const resolvers = {
     },
   },
   Order: {
-    id: (parent) => parent._id,
+    id: (parent) => parent.id || parent._id,
     user: async (parent) => {
       if (parent.user && parent.user.name) {
         return parent.user;
@@ -695,7 +702,7 @@ const resolvers = {
     },
   },
   Review: {
-    id: (parent) => parent._id,
+    id: (parent) => parent.id || parent._id,
     product: async (parent) => {
       if (parent.product && parent.product.name) {
         return parent.product;

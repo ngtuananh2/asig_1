@@ -79,6 +79,13 @@ router.get('/:id', protect, validate(orderParamsSchema, 'params'), getOrderById)
  *       200:
  *         description: Order status updated successfully
  */
-router.put('/:id/status', protect, adminOnly, validate(orderParamsSchema, 'params'), validate(orderStatusSchema), updateOrderStatus);
+router.put(
+  '/:id/status',
+  protect,
+  adminOnly,
+  validate(orderParamsSchema, 'params'),
+  validate(orderStatusSchema),
+  updateOrderStatus
+);
 
 module.exports = router;

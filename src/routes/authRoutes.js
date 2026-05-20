@@ -82,6 +82,9 @@ router.post('/login', validate(authLoginSchema), login);
  *       200:
  *         description: Profile updated successfully
  */
-router.route('/profile').get(protect, getProfile).put(protect, validate(updateProfileSchema), updateProfile);
+router
+  .route('/profile')
+  .get(protect, getProfile)
+  .put(protect, validate(updateProfileSchema), updateProfile);
 
 module.exports = router;
